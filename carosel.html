@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Slider</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000000 100%);
+    }
+
+    /* ⭐ Stars Layer */
+    .stars {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        animation: twinkle 4s infinite ease-in-out alternate;
+    }
+
+    .stars::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image:
+            radial-gradient(2px 2px at 20px 30px, white, transparent),
+            radial-gradient(2px 2px at 100px 150px, white, transparent),
+            radial-gradient(2px 2px at 200px 80px, white, transparent),
+            radial-gradient(2px 2px at 300px 200px, white, transparent),
+            radial-gradient(2px 2px at 400px 100px, white, transparent),
+            radial-gradient(2px 2px at 600px 250px, white, transparent),
+            radial-gradient(2px 2px at 800px 150px, white, transparent),
+            radial-gradient(2px 2px at 1000px 300px, white, transparent);
+        background-repeat: repeat;
+        background-size: 1200px 600px;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+
+    .slider-container {
+        position: relative;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 0 40px rgba(0, 150, 255, 0.6);
+        text-align: center;
+        z-index: 2;
+    }
+
+    #slider {
+        width: 550px;
+        height: 350px;
+        border-radius: 15px;
+        object-fit: contain;
+        background: black;
+        transition: 0.4s ease-in-out;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 25px;
+        margin: 0 10px;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px #00c6ff;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="slider-container">
+    <img id="slider" src="" alt="planet_image">
+    <div class="buttons">
+        <button onclick="previousPic()">Previous</button>
+        <button onclick="nextPic()">Next</button>
+    </div>
+</div>
+
+<script>
+    let imagecount = 0;
+
+    let images = [
+        "https://static.scientificamerican.com/sciam/cache/file/C454F5A6-536E-4C9F-AA6AF354BB85A85B_source.jpg?w=1350",
+        "https://cdn.mos.cms.futurecdn.net/RifjtkFLBEFgzkZqWEh69P-970-80.jpg.webp",
+        "https://s3.amazonaws.com/cms.ipressroom.com/173/files/20233/6436fb312cfac278e61b35e3_Earth/Earth_6c8e2055-a159-4dd2-807b-95a29ee9d168-prv.jpg",
+        "https://cdn.mos.cms.futurecdn.net/w3kqDGBSTqVnNTpd5pajWm-970-80.jpg.webp",
+        "https://earthsky.org/upl/2025/08/Titan-shadow-Saturn_Brian-Martin_California_19Aug2025-e1755778833248.jpg",
+        "https://www.astronomytrek.com/wp-content/uploads/2024/03/6063396-678x381.jpg"
+    ];
+
+    document.getElementById("slider").src = images[imagecount];
+
+    function nextPic() {
+        imagecount++;
+        if (imagecount >= images.length) imagecount = 0;
+        document.getElementById("slider").src = images[imagecount];
+    }
+
+    function previousPic() {
+        imagecount--;
+        if (imagecount < 0) imagecount = images.length - 1;
+        document.getElementById("slider").src = images[imagecount];
+    }
+</script>
+
+</body>
+</html>
